@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelPeru - Exploración Global Premium</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <!-- Three.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Preloader (Opcional pero recomendado para premium) -->
+    <div id="preloader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Navbar Fija -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">Travel<span>Peru</span></a>
+            <ul class="nav-links">
+                <li><a href="#hero">Inicio</a></li>
+                <li><a href="#explorar">Explorar</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section con Efecto Parallax -->
+    <section id="hero" class="hero-premium">
+        <div class="parallax-bg"></div>
+        <div class="hero-content animate__animated animate__fadeIn">
+            <h1 class="playfair">Explora el Mundo con TravelPeru</h1>
+            <p>Destinos exclusivos, experiencias inolvidables y asesoría de primer nivel.</p>
+            <div class="hero-btns">
+                <a href="#explorar" class="btn btn-primary">Explorar Destinos</a>
+                <a href="#contacto" class="btn btn-outline">Contáctanos</a>
+            </div>
+        </div>
+        <div class="scroll-down">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Galería Principal de Países -->
+    <section id="explorar" class="section gallery-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Destinos Globales Destacados</h2>
+                <p class="section-subtitle">Seleccionamos los rincones más fascinantes del planeta para ti.</p>
+            </div>
+            
+            <div class="countries-grid" id="countries-grid">
+                <!-- Se generará dinámicamente con JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Detalle de País (Modal / Vista Detallada) -->
+    <div id="detail-view" class="detail-view hidden">
+        <div class="detail-container">
+            <button id="close-detail" class="close-detail"><i class="fas fa-times"></i></button>
+            <div class="detail-content">
+                <h2 id="country-title" class="playfair">Nombre del País</h2>
+                <div id="country-gallery" class="country-gallery">
+                    <!-- Imágenes del país con JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sobre Nosotros -->
+    <section id="nosotros" class="section about-premium">
+        <div class="container flex-row">
+            <div class="about-text animate__animated animate__fadeInLeft">
+                <h2 class="playfair">Nuestra Pasión es tu Viaje</h2>
+                <p>En TravelPeru, no solo vendemos destinos; creamos historias. Somos expertos en transformar tus sueños de viaje en realidades tangibles, con un enfoque en el lujo, la aventura y la cultura.</p>
+                <ul class="features">
+                    <li><i class="fas fa-gem"></i> Experiencias Exclusivas</li>
+                    <li><i class="fas fa-shield-alt"></i> Seguridad Garantizada</li>
+                    <li><i class="fas fa-headset"></i> Soporte 24/7 con IA</li>
+                </ul>
+            </div>
+            <div class="about-img animate__animated animate__fadeInRight">
+                <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80" alt="Aventura">
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto Moderno -->
+    <section id="contacto" class="section contact-premium">
+        <div class="container">
+            <div class="contact-card">
+                <div class="contact-info">
+                    <h2 class="playfair">¿Listo para tu próxima aventura?</h2>
+                    <p>Déjanos tus datos y un asesor se pondrá en contacto contigo.</p>
+                    <div class="info-items">
+                        <div class="info-item"><i class="fas fa-map-marker-alt"></i> Lima, Perú</div>
+                        <div class="info-item"><i class="fas fa-phone"></i> +51 987 654 321</div>
+                        <div class="info-item"><i class="fas fa-envelope"></i> info@travelperu.com</div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contact-form">
+                        <div class="input-group">
+                            <input type="text" placeholder="Nombre" required>
+                        </div>
+                        <div class="input-group">
+                            <input type="email" placeholder="Email" required>
+                        </div>
+                        <div class="input-group">
+                            <textarea placeholder="Tu mensaje" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-full">Enviar Solicitud</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Profesional -->
+    <footer class="footer-premium">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="logo">Travel<span>Peru</span></a>
+                    <p>Tu agencia de confianza para explorar el mundo con estilo y seguridad.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="#hero">Inicio</a></li>
+                        <li><a href="#explorar">Destinos</a></li>
+                        <li><a href="#nosotros">Nosotros</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Síguenos</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 TravelPeru. Creado con pasión por el turismo.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Robot 3D Container -->
+    <div id="robot-container"></div>
+
+    <!-- Chatbot Window -->
+    <div id="chat-window" class="chat-window hidden">
+        <div class="chat-header">
+            <div class="bot-info">
+                <i class="fas fa-robot"></i>
+                <span>Asesor Virtual</span>
+            </div>
+            <div class="chat-controls">
+                <button id="minimize-chat"><i class="fas fa-minus"></i></button>
+                <button id="close-chat"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+        <div id="chat-messages" class="chat-messages"></div>
+        <div id="typing-indicator" class="typing-indicator hidden">
+            <span></span><span></span><span></span>
+        </div>
+        <div id="quick-replies" class="quick-replies">
+            <button class="quick-reply-btn" data-text="Perú">Perú 🇵🇪</button>
+            <button class="quick-reply-btn" data-text="Francia">Francia 🇫🇷</button>
+            <button class="quick-reply-btn" data-text="Japón">Japón 🇯🇵</button>
+            <button class="quick-reply-btn" data-text="Italia">Italia 🇮🇹</button>
+        </div>
+        <div class="chat-input-container">
+            <button id="tts-toggle"><i class="fas fa-volume-up"></i></button>
+            <input type="text" id="chat-input" placeholder="Pregunta sobre destinos...">
+            <button id="voice-btn"><i class="fas fa-microphone"></i></button>
+            <button id="send-chat"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Script de Configuración de Datos y Lógica -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
